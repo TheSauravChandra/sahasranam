@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahasranāmam – Minimalist Devotional Reader</title>
+  <meta name="description" content="An ultra-minimalist, distraction-free line-by-line reader for Sri Vishnu Sahasranamam and Sri Lalitha Sahasranamam in Sanskrit and English.">
+  
+  <!-- Preconnect and Load Premium Typography from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Full Viewport Container -->
+  <div class="app-container" id="app">
+    
+    <!-- Top Header: Navigation Tabs -->
+    <header class="app-header">
+      <h1 class="sr-only">Sahasranāmam Reader</h1>
+      <nav class="stotra-tabs" role="tablist">
+        <button 
+          id="tab-vishnu" 
+          class="tab-btn active" 
+          role="tab" 
+          aria-selected="true" 
+          aria-controls="content-view"
+          tabindex="0">
+          Vishnu Sahasranamam
+        </button>
+        <button 
+          id="tab-lalitha" 
+          class="tab-btn" 
+          role="tab" 
+          aria-selected="false" 
+          aria-controls="content-view"
+          tabindex="-1">
+          Lalitha Sahasranamam
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content Area: Interactive Reading View -->
+    <main class="reading-workspace" id="content-view" tabindex="0" aria-label="Reading Pane. Press Space, Right Arrow, or Click to advance.">
+      <div class="line-card" id="line-card">
+        <!-- Sanskrit Devanagari text -->
+        <p class="sanskrit-text" id="sanskrit-display" lang="sa">शुक्लाम्बरधरं विष्णुं शशिवर्णं चतुर्भुजम् ।</p>
+        
+        <!-- English Transliteration -->
+        <p class="english-text" id="english-display">śuklāṁbaradharaṁ viṣṇuṁ śaśivarṇaṁ caturbhujam,</p>
+      </div>
+    </main>
+
+    <!-- Bottom Footer: Navigation Controls & Progress -->
+    <footer class="app-footer">
+      <div class="footer-controls">
+        <button 
+          id="btn-prev" 
+          class="control-btn prev-btn" 
+          aria-label="Previous line" 
+          title="Previous (Left Arrow)">
+          <svg class="icon" viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+          </svg>
+        </button>
+        
+        <!-- Progress Counter -->
+        <div class="progress-indicator" id="progress-indicator" aria-live="polite">
+          Verse 1 • Line 1
+        </div>
+        
+        <button 
+          id="btn-next" 
+          class="control-btn next-btn" 
+          aria-label="Next line" 
+          title="Next (Space or Right Arrow)">
+          <svg class="icon" viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor" d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8-8-8z"/>
+          </svg>
+        </button>
+      </div>
+      
+      <!-- Tiny Keyboard Helper Tip -->
+      <div class="keyboard-tip">
+        <span>Use <kbd>Space</kbd> or <kbd>→</kbd> key to advance. Click the screen to continue.</span>
+      </div>
+    </footer>
+    
+  </div>
+
+  <!-- Load Scripture Datasets -->
+  <script src="data/vishnu.js"></script>
+  <script src="data/lalitha.js"></script>
+  
+  <!-- Load Main Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
